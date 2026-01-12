@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+/* Prevent horizontal scrolling */
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+  position: relative;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: Arial, Helvetica, sans-serif;
+  position: relative;
+}
+
+/* Fix for mobile viewport issues */
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  
+  /* Prevent images and videos from overflowing */
+  img, video, iframe {
+    max-width: 100%;
+    height: auto;
+  }
+  
+  /* Fix for flexbox items causing overflow */
+  .flex-item {
+    min-width: 0; /* Prevent flex items from expanding beyond container */
+  }
+}
+
+/* Custom utilities */
+@layer utilities {
+  .no-scrollbar {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+  }
+  
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;  /* Chrome, Safari and Opera */
+  }
+  
+  /* Container fixes */
+  .container-fix {
+    @apply w-full max-w-full px-4 mx-auto;
+  }
+}
